@@ -86,7 +86,7 @@
   function newLife(o = {}) {
     const L = { rng: o.rng || createRng((Date.now() ^ Math.floor(Math.random() * 4294967296)) >>> 0) };
     L.good = rnd(L, 0, 5); L.bad = (L.good + rnd(L, 1, 5)) % 6;
-    L.vals = ABIL.map((_, i) => i === CH ? 0 : rnd(L, 3, 8));
+    L.vals = ABIL.map(() => 100);
     L.talent = pickW(L, TAL_P); L.year = 0; L.rush = 0; L.rushBoost = 0; L.mul = {}; L.forks = {}; L.lamps = []; L.rushYears = [];
     L.freezeYear = L.rng() < FREEZE_P ? rnd(L, SCHOOL, N - 1) : -1;
     L.counts = { gold: 0, rainbow: 0, rush: 0, revive: 0, freeze: 0, bloom: 0 }; L.gf = null; L.gfId = null; L.peakRush = 0; L.bodies = 0; L.earn = 0; L.logs = []; L.cups = {}; L.cupNow = null; L.luck = Math.exp(gauss(L) * .55);
@@ -95,7 +95,7 @@
   const open = L => L.year >= SCHOOL ? 6 : 5;
   const total = L => Math.round(L.vals.reduce((a, b) => a + b, 0));
 
-  function unlockChin(L) { L.vals[CH] = rnd(L, 8, 30); return L.vals[CH]; }
+ function unlockChin(L) {L.vals[CH] = 100;return L.vals[CH];}
 
   function roll(L, force) {
     const y = L.year, adult = y >= SCHOOL, freeze = adult && (force === "freeze" || y === L.freezeYear); let rush = null;
