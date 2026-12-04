@@ -1,0 +1,1 @@
+# otoko-slot-test
