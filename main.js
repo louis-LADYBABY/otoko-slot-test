@@ -222,7 +222,7 @@
   }
   // H 縺ｮ蜍慕判繧帝��↓隕九○繧具ｼ�n 譛ｬ�峨ょ､ｱ謨励＠縺溘ｉ髱呎ｭ｢逕ｻ
   // 蜈ｬ髢句�(Cloudflare)縺ｯ蜍慕判縺ｮ縲悟ｰ代＠縺壹▽隱ｭ縺ｿ縲阪↓蟇ｾ蠢懊＠縺ｦ縺�↑縺� 竊� iPhone 縺ｮ Safari 縺ｯ蜀咲函縺ｧ縺阪↑縺�％縺ｨ縺後≠繧九ょ�縺ｫ蜈ｨ驛ｨ隱ｭ繧薙〒謇句�縺ｮ迚ｩ(blob)繧貞�逕溘☆繧�
-  const vFile = (id, n) => A(`media/h_${id}_${n}.mp4`), vMem = {}, useBlob =false;
+  const vFile = (id, n) => A(`media/h_${id}_${n}.mp4`), vMem = {}, useBlob =  /^https?:$/.test(location.protocol) && !window.__A;
   function preload(id, n) {
     const u = vFile(id, n); if (!useBlob) return Promise.resolve(u); if (vMem[u]) return vMem[u].p;
     const m = vMem[u] = { url: null }; const get = k => fetch(u).then(r => { if (!r.ok) throw 0; return r.blob(); }).catch(e => k ? sleep(700).then(() => get(k - 1)) : Promise.reject(e));
@@ -314,15 +314,22 @@ function album() {
 }
 
 $("alGrid").onclick = async e => {
+  alert("タップを検知しました");
+
   const b = e.target.closest("button[data-id]");
-  if (!b || b.disabled) return;
+  if (!b) {
+    alert("ボタンを取得できません");
+    return;
+  }
+
+  alert("選択ID：" + b.dataset.id);
 
   const id = b.dataset.id;
   Sound.init();
   await hScene({ id, lose: 0 }, D.girls[id]);
   album();
 };
-
+  
 $("albumBtn").onclick = $("albumBtn2").onclick = () => {
   Sound.init();
   album();
