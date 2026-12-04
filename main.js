@@ -305,14 +305,17 @@
   $("againBtn").onclick = () => { Sound.press(); start(); };
 
   /* ---- 隕玖ｿ斐＠ ---- */
-  
-
 function album() {
   $("alGrid").innerHTML = Object.entries(D.girls).map(([id, g]) =>
     `<button data-id="${id}" style="background-image:url(${pic(id)})">${esc(g.name)}</button>`
   ).join("");
   show("scrAlbum");
 }
+
+$("albumBtn").onclick = $("albumBtn2").onclick = () => {
+  Sound.init();
+  album();
+};
 
   
   /* ---- 騾｣謇薙＠縺ｦ繧ら判髱｢縺梧僑螟ｧ縺励↑縺�ｈ縺�↓縺吶ｋ��iPhone 縺ｮ Safari 縺ｯ user-scalable=no 繧堤┌隕悶☆繧具ｼ� ---- */
