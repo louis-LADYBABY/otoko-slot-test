@@ -305,6 +305,7 @@
   $("againBtn").onclick = () => { Sound.press(); start(); };
 
   /* ---- 隕玖ｿ斐＠ ---- */
+
 function album() {
   $("alGrid").innerHTML = Object.entries(D.girls).map(([id, g]) =>
     `<button data-id="${id}" style="background-image:url(${pic(id)})">${esc(g.name)}</button>`
@@ -312,11 +313,23 @@ function album() {
   show("scrAlbum");
 }
 
- console.log("アルバムボタンのイベント登録"); 
+$("alGrid").onclick = async e => {
+  const b = e.target.closest("button[data-id]");
+  if (!b || b.disabled) return;
+
+  const id = b.dataset.id;
+  Sound.init();
+  await hScene({ id, lose: 0 }, D.girls[id]);
+  album();
+};
+
 $("albumBtn").onclick = $("albumBtn2").onclick = () => {
   Sound.init();
   album();
 };
+
+$("albumClose").onclick = back;
+
 
   
   /* ---- 騾｣謇薙＠縺ｦ繧ら判髱｢縺梧僑螟ｧ縺励↑縺�ｈ縺�↓縺吶ｋ��iPhone 縺ｮ Safari 縺ｯ user-scalable=no 繧堤┌隕悶☆繧具ｼ� ---- */
