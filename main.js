@@ -312,6 +312,7 @@ function album() {
   show("scrAlbum");
 }
 
+ console.log("アルバムボタンのイベント登録"); 
 $("albumBtn").onclick = $("albumBtn2").onclick = () => {
   Sound.init();
   album();
