@@ -306,6 +306,7 @@
 
   /* ---- 隕玖ｿ斐＠ ---- */
   
+
 function album() {
   $("alGrid").innerHTML = Object.entries(D.girls).map(([id, g]) =>
     `<button data-id="${id}" style="background-image:url(${pic(id)})">${esc(g.name)}</button>`
