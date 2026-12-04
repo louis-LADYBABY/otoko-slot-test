@@ -305,13 +305,15 @@
   $("againBtn").onclick = () => { Sound.press(); start(); };
 
   /* ---- 隕玖ｿ斐＠ ---- */
-  function album() {
-    const seen = new Set(store.get("seen", [])); $("alGrid").innerHTML = Object.entries(D.girls).map(([id, g]) => `<button data-id="${id}" ${seen.has(id) ? "" : "disabled"} style="${seen.has(id) ? `background-image:url(${pic(id)})` : ""}">${seen.has(id) ? esc(g.name) : "�滂ｼ滂ｼ�"}</button>`).join(""); show("scrAlbum");
-  }
-  $("alGrid").onclick = async e => { const b = e.target.closest("button[data-id]"); if (!b || b.disabled) return; const id = b.dataset.id, en = E.ENDS.find(x => x.id === id); Sound.init(); await hScene({ id, lose: 0 }, D.girls[id]); album(); };
-  const back = () => { const t = U.end ? "scrRes" : "scrTitle"; show(t); };
-  $("albumBtn").onclick = $("albumBtn2").onclick = () => { Sound.init(); album(); }; $("albumClose").onclick = back;
+  
+function album() {
+  $("alGrid").innerHTML = Object.entries(D.girls).map(([id, g]) =>
+    `<button data-id="${id}" style="background-image:url(${pic(id)})">${esc(g.name)}</button>`
+  ).join("");
+  show("scrAlbum");
+}
 
+  
   /* ---- 騾｣謇薙＠縺ｦ繧ら判髱｢縺梧僑螟ｧ縺励↑縺�ｈ縺�↓縺吶ｋ��iPhone 縺ｮ Safari 縺ｯ user-scalable=no 繧堤┌隕悶☆繧具ｼ� ---- */
   ["gesturestart", "gesturechange", "gestureend", "dblclick"].forEach(k => document.addEventListener(k, e => e.preventDefault(), { passive: false }));
   document.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
